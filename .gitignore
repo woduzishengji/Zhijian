@@ -1,0 +1,36 @@
+﻿# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Node 依赖
+node_modules/
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+
+# 环境变量
+.env
+.env.*
+
+# 本地数据与导出文件
+织间数据/
+历史版本/
+output/
+*.zj
+*.zjb
+*.pdf
+
+# 打包后的成品
+织间工作台.html
+织间-详情页工作台.html

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src blob:">
+<title>织间 · 商品详情页工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+<header><div class="wrap row">
+<div class="logo row"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M2 6Q2 3 5 3H23L17 9H2ZM2 12H14L8 18H2ZM38 34Q38 37 35 37H17L23 31H38ZM38 28H26L32 22H38Z"/><path d="M27 3H36L4 37H2V30ZM38 10V17L13 37H8Z" fill-rule="evenodd"/></svg>织间</div>
+<nav class="row"><button id="templates" class="on" data-i="grid">模板库</button><button id="works" data-i="folder">我的作品</button></nav>
+<div class="grow"></div><button class="plain status row" id="manageStorage" aria-label="存储管理" data-i="folder"><span id="storage">存储管理</span><span data-i="down"></span></button><span class="vline"></span>
+<button class="plain" id="help" data-i="help">使用帮助</button>
+</div></header>
+<main class="wrap">
+<div class="row" id="storageNote" hidden><span class="grow" id="storageTip"></span><button id="chooseHome">选择存储文件夹</button></div>
+<div class="box storageWarn" id="badStorage" hidden></div>
+<section class="hero" id="hero">
+<img id="heroPhoto" alt="">
+<div class="intro">
+<h1>从一张详情页开始创作</h1>
+<p>自动拆分图片和文字图层，换图改文案，导出 PDF</p>
+<div class="row actions"><button class="primary" id="upload" data-i="upload">上传详情页</button><span>支持 JPG、PNG、WebP</span></div>
+</div>
+</section>
+<section class="library">
+<div class="row filters">
+<h2 id="libTitle">模板库</h2><div class="row tabs" id="tabs"><button class="on" data-tab="all">全部</button><button data-tab="mine">我上传的</button><button data-tab="liked" data-i="heart">已收藏</button></div>
+<div class="grow"></div>
+<label class="search row" data-i="search"><input placeholder="搜索模板" type="search" id="query" aria-label="搜索"></label>
+<label class="sort row" data-i="sort"><select aria-label="排序方式" id="order"><option value="date">最近添加</option><option value="name">按名称</option><option value="count">图位最多</option></select><span data-i="down"></span></label>
+<button id="newWork" class="primary" data-i="plus" hidden>新建作品</button>
+</div>
+<div class="grid" id="cards"></div>
+</section>
+</main>
+</div>
+<section id="studio" hidden>
+<header class="row">
+<button id="back" data-i="back" class="plain">返回</button><span class="vline"></span>
+<div id="modeLabel"></div><input id="title" maxlength="60" aria-label="名称"><span data-i="pen" id="pen"></span>
+<div class="grow"></div><span id="saved"></span>
+<button class="plain" id="undo" title="撤销 (Ctrl+Z)" data-i="undo"></button><button class="plain" id="redo" title="重做 (Ctrl+Y)" data-i="redo"></button>
+<button id="preview" data-i="eye">预览</button><button id="save" data-i="save">保存作品</button><button id="finish" data-i="download" class="primary">下载 PDF</button>
+</header>
+<div class="workspace">
+<aside id="left">
+<div class="padded"><div class="row between"><h3 id="listTitle">图位</h3><small id="count"></small></div>
+<button class="full" id="batch" data-i="upload">批量上传商品图</button>
+<button class="full" id="add" data-i="plus">框选图位</button>
+<button class="full" id="extract" data-i="frame">识别底图文字</button>
+<div class="row"><button class="full" id="addText" data-i="text">添加文字</button><button class="full" id="boxText" title="框选漏掉的文字，并擦除原字">框选补字</button></div>
+<div class="layerTabs row"><button id="picsTab">图片</button><button id="txtTab">文字</button></div>
+<div id="typeSearch" hidden><input type="search" class="full" id="findText" placeholder="搜索文案"><label class="row"><input type="checkbox" id="needReview"><span id="pendingCount">仅看待校对</span></label></div>
+</div><div id="list"></div>
+</aside>
+<section class="desk">
+<div class="row tool"><button class="plain" id="showList" data-i="list">图层</button><small id="size"></small><div class="grow"></div><button id="less" class="plain" data-i="minus" aria-label="缩小"></button><button id="fit" class="plain" title="适应宽度"></button><button id="more" class="plain" data-i="plus" aria-label="放大"></button><span class="vline"></span><button class="plain" id="original" title="对照未换图、未改字的原始详情页">对照原图</button><button class="plain" id="showProps" data-i="tune">属性</button></div>
+<div id="scroll"><div id="page"><div id="render"></div><div id="marks"></div></div></div>
+</section>
+<aside id="right">
+<div id="railTabs" class="row" hidden>
+<button id="pagesTab" data-i="layers">页面 <span id="pageCount"></span></button>
+<button id="propsTab" data-i="tune">属性</button>
+</div>
+<div id="pageRail" hidden>
+<div id="pageRows" aria-label="分页缩略图"></div>
+<div id="pageStatus" role="status"></div>
+</div>
+<div id="properties"></div>
+</aside>
+</div>
+</section>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden>松开鼠标，上传详情页</div>
+<input type="file" multiple accept="image/jpeg,image/png,image/webp" id="files" hidden>
+<script src="vendor/ort.js"></script>
+<script src="vendor/models.js"></script>
+<script src="scan.js"></script>
+<script src="frames.js"></script>
+<script src="layout.js"></script>
+<script src="pdf.js"></script>
+<script src="ocr.js"></script>
+<script src="type.js"></script>
+<script src="harmony.js"></script>
+<script src="warm.js"></script>
+<script src="app.js"></script>
+<script src="storage.js"></script>
+<script src="page-rail.js"></script>
+<script src="editor.js"></script>
+</body></html>
